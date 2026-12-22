@@ -1,12 +1,9 @@
 services:
   - type: web
-    name: autocontenttool-backend
-    env: python
+    name: autocontenttool
+    runtime: python
+    region: oregon
     plan: free
     buildCommand: pip install -r requirements.txt
-    startCommand: uvicorn app:app --host 0.0.0.0 --port 10000
-
-staticSites:
-  - name: autocontenttool-frontend
-    buildCommand: ""
-    staticPublishPath: frontend
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health

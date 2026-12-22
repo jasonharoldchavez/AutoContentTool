@@ -1,27 +1,73 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AutoContentTool</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <title>AutoContentTool — Clean up your draft</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="/static/script.js" defer></script>
 </head>
 <body>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="AutoContentTool home">
+        <span class="brand-mark" aria-hidden="true">A</span>
+        <span>AutoContentTool</span>
+      </a>
+      <span class="privacy-label">No account · No AI API · No tracking</span>
+    </header>
 
-    <div class="container">
-        <h1>AutoContentTool</h1>
-        <p>Generate enhanced content instantly.</p>
+    <section class="intro">
+      <p class="eyebrow">A simple writing utility</p>
+      <h1>Make rough text<br><span>easier to use.</span></h1>
+      <p class="intro-copy">Paste a draft. Get cleaner spacing, a suggested heading, and a short preview. Your words stay yours.</p>
+    </section>
 
-        <textarea id="inputText" placeholder="Enter your text here..."></textarea>
-
-        <button id="generateBtn">Generate</button>
-
-        <div id="resultBox" class="hidden">
-            <h2>Result</h2>
-            <pre id="resultOutput"></pre>
+    <section class="workspace" aria-labelledby="input-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">01 / Your source</p>
+          <h2 id="input-heading">Paste your text</h2>
         </div>
-    </div>
+        <span class="limit">Up to 5,000 characters</span>
+      </div>
+      <label class="sr-only" for="inputText">Text to format</label>
+      <textarea id="inputText" maxlength="5000" placeholder="Paste notes, a rough paragraph, or a draft here..." spellcheck="true"></textarea>
+      <div class="input-footer">
+        <span id="charCount" aria-live="polite">0 / 5,000</span>
+        <button id="formatBtn" class="primary" type="button">Clean up draft <span aria-hidden="true">→</span></button>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite">Formatting runs locally on this service. No AI model is connected.</p>
+    </section>
 
-    
-<script src="script.js"></script></body>
+    <section id="resultBox" class="result hidden" aria-labelledby="result-heading">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">02 / Your result</p>
+          <h2 id="result-heading">Structured draft</h2>
+        </div>
+        <button id="copyBtn" class="secondary" type="button">Copy draft</button>
+      </div>
+      <div class="result-part">
+        <p class="result-label">Suggested heading · extracted from your first line</p>
+        <h3 id="resultTitle"></h3>
+      </div>
+      <div class="result-part">
+        <p class="result-label">Preview · excerpt from your text</p>
+        <p id="resultSummary" class="summary"></p>
+      </div>
+      <div class="result-part">
+        <p class="result-label">Cleaned draft</p>
+        <pre id="resultOutput"></pre>
+      </div>
+      <p class="disclaimer">This tool only cleans and structures the text you provide. It does not generate new facts, verify claims, or provide AI rewriting.</p>
+    </section>
+
+    <footer>
+      <span>AutoContentTool · MVP</span>
+      <span>Simple by design. Transparent by default.</span>
+    </footer>
+  </main>
+</body>
 </html>
